@@ -5,6 +5,8 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTop";
 import { profileData } from "@/data/profile";
 
+import { Logo } from "@/components/ui/Logo";
+
 export function Footer() {
   const currentYear = 2026;
 
@@ -14,10 +16,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 mb-16">
           {/* Column 1: Identity */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded bg-[#16161F] border border-white/10 flex items-center justify-center font-mono text-xs font-bold text-white">
-                MP
-              </span>
+            <div className="flex items-center gap-2.5">
+              <Logo size={28} />
               <span className="text-white font-semibold tracking-tight text-sm">
                 {profileData.name}
               </span>
@@ -42,10 +42,21 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
+                  href="/projects"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
+                >
+                  <span>Catálogo de Proyectos</span>
+                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    35
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#proyectos"
                   className="hover:text-white transition-colors"
                 >
-                  Proyectos Seleccionados
+                  Proyectos Destacados
                 </Link>
               </li>
               <li>

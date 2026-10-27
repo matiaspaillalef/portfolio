@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import { profileData } from "@/data/profile";
 
 export function Navbar() {
@@ -22,7 +23,7 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Proyectos", href: isHome ? "#proyectos" : "/#proyectos" },
+    { name: "Proyectos", href: "/projects", isActive: pathname.startsWith("/projects") },
     { name: "Sobre mí", href: isHome ? "#sobre-mi" : "/#sobre-mi" },
     { name: "Tecnologías", href: isHome ? "#tecnologias" : "/#tecnologias" },
     { name: "Contacto", href: isHome ? "#contacto" : "/#contacto" },
@@ -42,9 +43,7 @@ export function Navbar() {
           href="/"
           className="group flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1 -m-1"
         >
-          <div className="w-9 h-9 rounded-md bg-[#16161F] border border-white/10 flex items-center justify-center font-mono text-sm font-bold text-white group-hover:border-blue-500/50 group-hover:bg-blue-500/10 transition-colors">
-            MP
-          </div>
+          <Logo size={36} className="group-hover:scale-105 transition-transform" />
           <div className="flex flex-col">
             <span className="text-sm font-semibold tracking-tight text-white group-hover:text-blue-400 transition-colors">
               {profileData.name}
@@ -61,7 +60,11 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="px-3.5 py-1.5 text-xs font-medium text-white/70 hover:text-white transition-colors rounded-full hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className={`px-3.5 py-1.5 text-xs font-medium transition-colors rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                link.isActive
+                  ? "bg-blue-600/30 text-blue-300 border border-blue-500/30"
+                  : "text-white/70 hover:text-white hover:bg-white/5"
+              }`}
             >
               {link.name}
             </Link>

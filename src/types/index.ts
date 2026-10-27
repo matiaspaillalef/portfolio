@@ -1,9 +1,9 @@
 export type ProjectCategory =
-  | "Full Stack"
-  | "Frontend"
-  | "WordPress & Headless"
-  | "eCommerce & CMS"
-  | "Plataforma Web";
+  | "React & Next.js"
+  | "WordPress + React / Next.js"
+  | "WordPress"
+  | "Shopify"
+  | "Laravel";
 
 export interface ProjectMetric {
   label: string;

@@ -65,11 +65,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       {/* Top Breadcrumb & Return Link */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8">
         <Link
-          href="/#proyectos"
+          href="/projects"
           className="inline-flex items-center gap-2 text-xs font-mono text-white/50 hover:text-white transition-colors p-1 -ml-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Volver a Proyectos Seleccionados</span>
+          <span>Volver al Catálogo de Proyectos</span>
         </Link>
       </div>
 

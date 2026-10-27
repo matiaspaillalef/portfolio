@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Monogram Container -->
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#0E0E14" stroke="#262635" stroke-width="1.5"/>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#glow-grad)" opacity="0.15"/>
+
+  <!-- Geometric Monogram "M" and "P" -->
+  <!-- Left stem (M) -->
+  <path d="M13 33V15L19 25L25 15V33" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Right stem & loop (P) -->
+  <path d="M29 33V15H33.5C36 15 37.5 16.5 37.5 19C37.5 21.5 36 23 33.5 23H29" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Accent Tech Dot (Electric Blue Node) -->
+  <circle cx="36" cy="31" r="2.5" fill="#3B82F6"/>
+</svg>
