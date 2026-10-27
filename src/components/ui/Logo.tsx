@@ -17,12 +17,12 @@ export function Logo({ className = "", size = 36 }: LogoProps) {
     >
       <defs>
         <linearGradient id="mp-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#3B82F6" />
-          <stop offset="100%" stop-color="#1D4ED8" />
+          <stop offset="0%" stopColor="#3B82F6" />
+          <stop offset="100%" stopColor="#1D4ED8" />
         </linearGradient>
         <linearGradient id="mp-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.6" />
-          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+          <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -33,9 +33,7 @@ export function Logo({ className = "", size = 36 }: LogoProps) {
         width="44"
         height="44"
         rx="12"
-        fill="#0F0F16"
-        stroke="currentColor"
-        strokeOpacity="0.15"
+        className="fill-slate-100 dark:fill-[#0F0F16] stroke-slate-300/80 dark:stroke-white/15"
         strokeWidth="1.5"
       />
       <rect
@@ -45,13 +43,13 @@ export function Logo({ className = "", size = 36 }: LogoProps) {
         height="44"
         rx="12"
         fill="url(#mp-glow-grad)"
-        opacity="0.12"
+        className="opacity-15 dark:opacity-20"
       />
 
       {/* Monogram "M" */}
       <path
         d="M13 33V15L19 25L25 15V33"
-        stroke="#FFFFFF"
+        className="stroke-slate-900 dark:stroke-white"
         strokeWidth="2.75"
         strokeLinecap="round"
         strokeLinejoin="round"

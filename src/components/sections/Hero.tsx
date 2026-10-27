@@ -54,7 +54,7 @@ export function Hero() {
           transition={{ duration: 0.6 }}
           className="flex flex-wrap items-center gap-3 mb-8 text-xs font-mono"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/80">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200/50 dark:bg-white/[0.04] border border-slate-300/60 dark:border-white/10 text-slate-700 dark:text-white/80 transition-colors">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
@@ -62,15 +62,15 @@ export function Hero() {
             <span>{profileData.availability.label}</span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/8 text-white/60">
-            <MapPin className="w-3 h-3 text-blue-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200/40 dark:bg-white/[0.03] border border-slate-300/50 dark:border-white/8 text-slate-600 dark:text-white/60 transition-colors">
+            <MapPin className="w-3 h-3 text-blue-500" />
             <span>
               {profileData.location.city}, {profileData.location.country}
             </span>
           </div>
 
           {chileTime && (
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.02] border border-white/6 text-white/50">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200/30 dark:bg-white/[0.02] border border-slate-300/40 dark:border-white/6 text-slate-500 dark:text-white/50 transition-colors">
               <Clock className="w-3 h-3" />
               <span>{chileTime} CLT (UTC-3)</span>
             </div>
@@ -85,23 +85,23 @@ export function Hero() {
           className="space-y-6 max-w-5xl"
         >
           <div className="inline-block">
-            <span className="text-xs sm:text-sm font-mono tracking-widest text-blue-400 uppercase font-semibold">
+            <span className="text-xs sm:text-sm font-mono tracking-widest text-blue-600 dark:text-blue-400 uppercase font-semibold">
               {profileData.name} — {profileData.role}
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.04] text-balance">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.04] text-balance transition-colors">
             Transformo ideas en{" "}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:via-white dark:to-white/60">
               experiencias
             </span>{" "}
-            <span className="text-blue-500 underline decoration-blue-500/30 decoration-wavy decoration-1 underline-offset-8">
+            <span className="text-blue-600 dark:text-blue-500 underline decoration-blue-500/30 decoration-wavy decoration-1 underline-offset-8">
               digitales
             </span>
             .
           </h1>
 
-          <p className="text-lg sm:text-xl md:text-2xl text-white/70 font-normal max-w-3xl leading-relaxed text-balance pt-2">
+          <p className="text-lg sm:text-xl md:text-2xl text-slate-600 dark:text-white/70 font-normal max-w-3xl leading-relaxed text-balance pt-2 transition-colors">
             {profileData.subtitle}
           </p>
         </motion.div>
@@ -115,7 +115,7 @@ export function Hero() {
         >
           <Link
             href="#proyectos"
-            className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-medium text-sm hover:bg-blue-400 hover:text-black transition-all duration-300 shadow-xl shadow-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900 text-white hover:bg-blue-600 dark:bg-white dark:text-black font-medium text-sm dark:hover:bg-blue-400 dark:hover:text-black transition-all duration-300 shadow-xl shadow-black/5 dark:shadow-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             <span>Explorar proyectos</span>
             <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
@@ -123,14 +123,14 @@ export function Hero() {
 
           <Link
             href="#contacto"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#15151D] border border-white/15 text-white font-medium text-sm hover:border-white/40 hover:bg-[#1A1A24] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white dark:bg-[#15151D] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white font-medium text-sm hover:border-slate-400 dark:hover:border-white/40 hover:bg-slate-50 dark:hover:bg-[#1A1A24] transition-all duration-300 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             <span>Hablemos</span>
-            <ArrowUpRight className="w-4 h-4 text-white/60" />
+            <ArrowUpRight className="w-4 h-4 text-slate-500 dark:text-white/60" />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-2 text-xs font-mono text-white/40 ml-4 pl-4 border-l border-white/10">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <div className="hidden lg:flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-white/40 ml-4 pl-4 border-l border-slate-300 dark:border-white/10 transition-colors">
+            <Sparkles className="w-3.5 h-3.5 text-blue-500" />
             <span>+10 años uniendo código, diseño y dirección de arte</span>
           </div>
         </motion.div>
@@ -143,15 +143,15 @@ export function Hero() {
         transition={{ duration: 0.8, delay: 0.4 }}
         className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 w-full pt-16"
       >
-        <div className="pt-8 border-t border-white/8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="pt-8 border-t border-slate-200 dark:border-white/8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-colors">
           {/* Quick Metrics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-12 w-full md:w-auto">
             {profileData.stats.map((stat, i) => (
               <div key={i} className="space-y-1">
-                <div className="text-xl sm:text-2xl font-bold font-mono text-white tracking-tight">
+                <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white tracking-tight transition-colors">
                   {stat.value}
                 </div>
-                <div className="text-xs text-white/50 leading-tight">
+                <div className="text-xs text-slate-500 dark:text-white/50 leading-tight transition-colors">
                   {stat.label}
                 </div>
               </div>
@@ -161,15 +161,15 @@ export function Hero() {
           {/* Scroll Cue */}
           <Link
             href="#proyectos"
-            className="hidden md:flex items-center gap-3 text-xs font-mono text-white/40 hover:text-white transition-colors group"
+            className="hidden md:flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group"
             aria-label="Desplazarse a la sección de proyectos"
           >
             <span>SCROLL</span>
-            <div className="w-6 h-10 rounded-full border border-white/20 flex items-start justify-center p-1 group-hover:border-blue-400 transition-colors">
+            <div className="w-6 h-10 rounded-full border border-slate-300 dark:border-white/20 flex items-start justify-center p-1 group-hover:border-blue-500 transition-colors">
               <motion.div
                 animate={{ y: [0, 14, 0] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                className="w-1.5 h-1.5 rounded-full bg-blue-400"
+                className="w-1.5 h-1.5 rounded-full bg-blue-500"
               />
             </div>
           </Link>

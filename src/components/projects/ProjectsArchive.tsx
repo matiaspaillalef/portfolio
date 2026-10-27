@@ -97,18 +97,18 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           {/* Search Input */}
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-white/40" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Buscar por proyecto, cliente o tecnología..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#121218] border border-white/10 text-xs text-white placeholder-white/30 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#121218] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/30 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors shadow-xs"
             />
             {searchQuery && (
               <button
                 onClick={() => handleSearchChange("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-white/40 hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white"
               >
                 Limpiar
               </button>
@@ -116,13 +116,13 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
           </div>
 
           {/* View Mode Toggle */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#121218] border border-white/10 self-end sm:self-auto">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#121218] border border-slate-200 dark:border-white/10 self-end sm:self-auto transition-colors">
             <button
               onClick={() => setViewMode("grid")}
               className={`p-2 rounded-lg text-xs transition-colors ${
                 viewMode === "grid"
-                  ? "bg-white text-black"
-                  : "text-white/50 hover:text-white"
+                  ? "bg-white text-slate-900 dark:bg-white dark:text-black shadow-xs"
+                  : "text-slate-500 hover:text-slate-900 dark:text-white/50 dark:hover:text-white"
               }`}
               aria-label="Vista en cuadrícula"
             >
@@ -132,8 +132,8 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
               onClick={() => setViewMode("list")}
               className={`p-2 rounded-lg text-xs transition-colors ${
                 viewMode === "list"
-                  ? "bg-white text-black"
-                  : "text-white/50 hover:text-white"
+                  ? "bg-white text-slate-900 dark:bg-white dark:text-black shadow-xs"
+                  : "text-slate-500 hover:text-slate-900 dark:text-white/50 dark:hover:text-white"
               }`}
               aria-label="Vista en lista"
             >
@@ -144,7 +144,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
 
         {/* Categories Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          <Filter className="w-3.5 h-3.5 text-white/40 shrink-0 mr-1" />
+          <Filter className="w-3.5 h-3.5 text-slate-400 dark:text-white/40 shrink-0 mr-1" />
           {categories.map((cat) => {
             const isActive = activeCategory === cat.label;
             return (
@@ -154,13 +154,15 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${
                   isActive
                     ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
-                    : "bg-[#14141B] text-white/60 hover:text-white border border-white/6"
+                    : "bg-white dark:bg-[#14141B] text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/6 shadow-xs"
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                    isActive ? "bg-white/20 text-white" : "bg-white/5 text-white/40"
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/40"
                   }`}
                 >
                   {cat.count}
@@ -171,7 +173,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
         </div>
 
         {/* Results summary */}
-        <div className="flex items-center justify-between text-xs font-mono text-white/40 pt-1 border-t border-white/6">
+        <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-white/40 pt-1 border-t border-slate-200 dark:border-white/6 transition-colors">
           <span>
             Mostrando {paginatedProjects.length} de {filteredProjects.length}{" "}
             proyectos
@@ -194,17 +196,17 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="group rounded-2xl bg-[#111116] border border-white/8 hover:border-white/18 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xl"
+                className="group rounded-2xl bg-white dark:bg-[#111116] border border-slate-200 dark:border-white/8 hover:border-slate-300 dark:hover:border-white/18 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm dark:shadow-xl"
               >
                 {/* Visual Browser Top */}
-                <div className="relative aspect-[16/10] w-full bg-[#08080C] border-b border-white/8 overflow-hidden">
-                  <div className="h-8 px-3.5 bg-[#14141C] border-b border-white/6 flex items-center justify-between">
+                <div className="relative aspect-[16/10] w-full bg-slate-100 dark:bg-[#08080C] border-b border-slate-200 dark:border-white/8 overflow-hidden transition-colors">
+                  <div className="h-8 px-3.5 bg-slate-200/70 dark:bg-[#14141C] border-b border-slate-300/60 dark:border-white/6 flex items-center justify-between transition-colors">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-white/20"></span>
-                      <span className="w-2 h-2 rounded-full bg-white/20"></span>
-                      <span className="w-2 h-2 rounded-full bg-white/20"></span>
+                      <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-white/20"></span>
+                      <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-white/20"></span>
+                      <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-white/20"></span>
                     </div>
-                    <span className="text-[10px] font-mono text-white/30 truncate max-w-[170px]">
+                    <span className="text-[10px] font-mono text-slate-500 dark:text-white/30 truncate max-w-[170px]">
                       {project.liveUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                     </span>
                     <span className="w-4"></span>
@@ -222,31 +224,31 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                 {/* Card Content */}
                 <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-white/50">
-                      <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-white/50">
+                      <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-300 border border-blue-500/20">
                         {project.category}
                       </span>
                       <span>{project.year || "2023"}</span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       <Link href={`/projects/${project.slug}`}>
                         {project.title}
                       </Link>
                     </h3>
 
-                    <p className="text-xs text-white/60 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-white/60 line-clamp-2 leading-relaxed transition-colors">
                       {project.tagline}
                     </p>
                   </div>
 
                   {/* Tech stack & Action row */}
-                  <div className="space-y-3 pt-3 border-t border-white/6">
+                  <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-white/6 transition-colors">
                     <div className="flex flex-wrap gap-1">
                       {project.technologies.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.03] border border-white/5 text-white/50"
+                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-slate-700 dark:text-white/50 transition-colors"
                         >
                           {t}
                         </span>
@@ -256,7 +258,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                     <div className="flex items-center justify-between pt-1">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-blue-400 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                       >
                         <span>Caso de estudio</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -267,7 +269,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-mono text-white/40 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-mono text-slate-500 hover:text-slate-900 dark:text-white/40 dark:hover:text-white transition-colors"
                           aria-label={`Visitar sitio de ${project.title}`}
                         >
                           <span>Sitio</span>
@@ -285,10 +287,10 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
 
       {/* List / Table View */}
       {viewMode === "list" && (
-        <div className="rounded-2xl border border-white/8 bg-[#111116] overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/8 bg-white dark:bg-[#111116] overflow-hidden shadow-sm dark:shadow-none transition-colors">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#14141C] text-white/40 font-mono uppercase text-[11px] border-b border-white/8">
+              <thead className="bg-slate-50 dark:bg-[#14141C] text-slate-500 dark:text-white/40 font-mono uppercase text-[11px] border-b border-slate-200 dark:border-white/8 transition-colors">
                 <tr>
                   <th className="py-3.5 px-6">Proyecto</th>
                   <th className="py-3.5 px-6">Cliente</th>
@@ -297,32 +299,32 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   <th className="py-3.5 px-6 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/6">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/6">
                 {paginatedProjects.map((project) => (
                   <tr
                     key={project.slug}
-                    className="hover:bg-white/[0.02] transition-colors group"
+                    className="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors group"
                   >
-                    <td className="py-4 px-6 font-semibold text-white group-hover:text-blue-400">
+                    <td className="py-4 px-6 font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
                       <Link href={`/projects/${project.slug}`}>
                         {project.title}
                       </Link>
                     </td>
-                    <td className="py-4 px-6 text-white/60 font-mono">
+                    <td className="py-4 px-6 text-slate-600 dark:text-white/60 font-mono">
                       {project.client}
                     </td>
                     <td className="py-4 px-6">
-                      <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/8 text-[11px] font-mono text-white/70">
+                      <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/8 text-[11px] font-mono text-slate-700 dark:text-white/70">
                         {project.category}
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-white/50 font-mono text-[11px]">
+                    <td className="py-4 px-6 text-slate-500 dark:text-white/50 font-mono text-[11px]">
                       {project.technologies.slice(0, 3).join(", ")}
                     </td>
                     <td className="py-4 px-6 text-right space-x-3">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1 text-white hover:text-blue-400 font-medium"
+                        className="inline-flex items-center gap-1 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 font-medium"
                       >
                         <span>Detalles</span>
                         <ArrowRight className="w-3 h-3" />
@@ -332,7 +334,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-white/40 hover:text-white"
+                          className="inline-flex items-center gap-1 text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white"
                         >
                           <ExternalLink className="w-3 h-3" />
                         </a>
@@ -348,8 +350,8 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="pt-8 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
-          <div className="text-white/40">
+        <div className="pt-8 border-t border-slate-200 dark:border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs transition-colors">
+          <div className="text-slate-500 dark:text-white/40">
             Página {currentPage} de {totalPages} ({filteredProjects.length}{" "}
             proyectos)
           </div>
@@ -358,7 +360,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
             <button
               onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
               disabled={currentPage === 1}
-              className="p-2 rounded-lg bg-[#14141B] border border-white/8 text-white/70 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all"
+              className="p-2 rounded-lg bg-white dark:bg-[#14141B] border border-slate-200 dark:border-white/8 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all shadow-xs"
               aria-label="Página anterior"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -374,7 +376,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   className={`w-9 h-9 rounded-lg text-xs font-semibold transition-all ${
                     isCurrent
                       ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
-                      : "bg-[#14141B] border border-white/8 text-white/70 hover:text-white hover:bg-white/5"
+                      : "bg-white dark:bg-[#14141B] border border-slate-200 dark:border-white/8 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/5 shadow-xs"
                   }`}
                 >
                   {pageNum}
@@ -385,7 +387,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
             <button
               onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="p-2 rounded-lg bg-[#14141B] border border-white/8 text-white/70 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all"
+              className="p-2 rounded-lg bg-white dark:bg-[#14141B] border border-slate-200 dark:border-white/8 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all shadow-xs"
               aria-label="Página siguiente"
             >
               <ChevronRight className="w-4 h-4" />

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { ThemeScript } from "@/components/theme/ThemeScript";
 import { profileData } from "@/data/profile";
 
 const geistSans = Geist({
@@ -77,12 +79,18 @@ export default function RootLayout({
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#0B0B0D] text-[#F4F4F6] selection:bg-blue-500/30 selection:text-white">
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
+      <head>
+        <ThemeScript />
+      </head>
+      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#0b0b0d] text-slate-900 dark:text-[#f4f4f6] selection:bg-blue-500/30 selection:text-white transition-colors duration-200">
+        <ThemeProvider>
+          <Navbar />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

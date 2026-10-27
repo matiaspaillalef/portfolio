@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { profileData } from "@/data/profile";
 
 export function Navbar() {
@@ -33,7 +34,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "glass-nav py-3.5 shadow-2xl shadow-black/40"
+          ? "glass-nav py-3.5 shadow-xl shadow-black/5 dark:shadow-black/40"
           : "bg-transparent py-6"
       }`}
     >
@@ -45,25 +46,25 @@ export function Navbar() {
         >
           <Logo size={36} className="group-hover:scale-105 transition-transform" />
           <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight text-white group-hover:text-blue-400 transition-colors">
+            <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
               {profileData.name}
             </span>
-            <span className="text-xs text-white/40 tracking-wider uppercase font-mono hidden sm:block">
+            <span className="text-xs text-slate-500 dark:text-white/40 tracking-wider uppercase font-mono hidden sm:block">
               Full Stack & Creative
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-[#13131A]/80 border border-white/8 rounded-full px-4 py-1.5 backdrop-blur-md">
+        <nav className="hidden md:flex items-center gap-1 bg-slate-200/60 dark:bg-[#13131A]/80 border border-slate-300/60 dark:border-white/8 rounded-full px-4 py-1.5 backdrop-blur-md transition-colors">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               className={`px-3.5 py-1.5 text-xs font-medium transition-colors rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 link.isActive
-                  ? "bg-blue-600/30 text-blue-300 border border-blue-500/30"
-                  : "text-white/70 hover:text-white hover:bg-white/5"
+                  ? "bg-white text-blue-600 shadow-sm dark:bg-blue-600/30 dark:text-blue-300 dark:border dark:border-blue-500/30"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/5"
               }`}
             >
               {link.name}
@@ -71,9 +72,9 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Status indicator & Direct CTA */}
-        <div className="hidden lg:flex items-center gap-4">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/8 text-xs font-mono text-white/70">
+        {/* Status indicator, Theme Toggle & Direct CTA */}
+        <div className="hidden lg:flex items-center gap-3">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200/50 dark:bg-white/[0.03] border border-slate-300/60 dark:border-white/8 text-xs font-mono text-slate-700 dark:text-white/70 transition-colors">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
@@ -83,25 +84,30 @@ export function Navbar() {
             </span>
           </div>
 
+          <ThemeToggle />
+
           <Link
             href={isHome ? "#contacto" : "/#contacto"}
-            className="flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full bg-white text-black hover:bg-blue-400 hover:text-black transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-blue-600 dark:bg-white dark:text-black dark:hover:bg-blue-400 dark:hover:text-black transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shadow-sm"
           >
             <span>Hablemos</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Mobile menu trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={mobileMenuOpen}
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile menu trigger & ThemeToggle */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu Drawer */}
@@ -112,11 +118,13 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-[#0C0C10]/98 backdrop-blur-2xl border-b border-white/15 px-6 pt-5 pb-8 space-y-4 mt-2 shadow-2xl shadow-black/90"
+            className="md:hidden bg-white/95 dark:bg-[#0C0C10]/98 backdrop-blur-2xl border-b border-slate-200 dark:border-white/15 px-6 pt-5 pb-8 space-y-4 mt-2 shadow-2xl shadow-black/10 dark:shadow-black/90"
           >
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] text-xs font-mono text-white/70 mb-2">
-              <span className="h-2 w-2 rounded-full bg-blue-500 inline-block"></span>
-              <span>{profileData.availability.label}</span>
+            <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] text-xs font-mono text-slate-700 dark:text-white/70 mb-2">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-blue-500 inline-block"></span>
+                <span>{profileData.availability.label}</span>
+              </div>
             </div>
 
             <div className="flex flex-col space-y-1">
@@ -125,7 +133,11 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2.5 text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                  className={`px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
+                    link.isActive
+                      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-white/80 dark:hover:text-white dark:hover:bg-white/5"
+                  }`}
                 >
                   {link.name}
                 </Link>
@@ -136,7 +148,7 @@ export function Navbar() {
               <Link
                 href={isHome ? "#contacto" : "/#contacto"}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 text-sm font-medium py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-500 transition-colors"
+                className="w-full flex items-center justify-center gap-2 text-sm font-medium py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-500 transition-colors shadow-md"
               >
                 <span>Iniciar Conversación</span>
                 <ArrowUpRight className="w-4 h-4" />

@@ -25,7 +25,7 @@ export function Contact() {
     email: "",
     subject: "",
     message: "",
-    honeypot: "", // Campo trampa anti-spam
+    honeypot: "",
   });
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [statusMessage, setStatusMessage] = useState<string>("");
@@ -89,7 +89,7 @@ export function Contact() {
   return (
     <section
       id="contacto"
-      className="py-24 sm:py-36 relative border-t border-white/6 overflow-hidden"
+      className="py-24 sm:py-36 relative border-t border-slate-200 dark:border-white/6 overflow-hidden transition-colors"
     >
       {/* Background ambient lighting */}
       <div
@@ -102,32 +102,32 @@ export function Contact() {
           {/* Left Column: Direct Call to Action */}
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-600 dark:text-blue-400">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Iniciemos una conversación</span>
               </div>
 
-              <h2 className="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08] text-balance">
+              <h2 className="text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08] text-balance transition-colors">
                 ¿Tienes un proyecto en mente?{" "}
-                <span className="text-blue-500">Hagámoslo realidad.</span>
+                <span className="text-blue-600 dark:text-blue-500">Hagámoslo realidad.</span>
               </h2>
 
-              <p className="text-base sm:text-lg text-white/60 leading-relaxed text-balance">
+              <p className="text-base sm:text-lg text-slate-600 dark:text-white/60 leading-relaxed text-balance transition-colors">
                 Disponible para proyectos seleccionados, consultoría técnica frontend,
                 arquitecturas Headless y plataformas web a medida.
               </p>
             </div>
 
             {/* Email Contact Card with Copy button */}
-            <div className="p-6 rounded-2xl bg-[#14141C] border border-white/8 space-y-4">
-              <span className="text-xs font-mono uppercase tracking-wider text-white/40 block">
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#14141C] border border-slate-200 dark:border-white/8 space-y-4 shadow-sm dark:shadow-none transition-colors">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-white/40 block">
                 Correo Electrónico Personal Directo
               </span>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <a
                   href={`mailto:${profileData.contact.email}`}
-                  className="text-base sm:text-lg font-mono font-medium text-white hover:text-blue-400 transition-colors truncate"
+                  className="text-base sm:text-lg font-mono font-medium text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate"
                 >
                   {profileData.contact.email}
                 </a>
@@ -135,17 +135,17 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={copyEmailToClipboard}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shrink-0"
                   aria-label="Copiar correo al portapapeles"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">¡Copiado!</span>
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <span className="text-emerald-500 font-medium">¡Copiado!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-white/60" />
+                      <Copy className="w-3.5 h-3.5 text-slate-500 dark:text-white/60" />
                       <span>Copiar correo</span>
                     </>
                   )}
@@ -155,7 +155,7 @@ export function Contact() {
 
             {/* Social Links & Location */}
             <div className="space-y-4 pt-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-white/40 block">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-white/40 block">
                 Redes & Presencia Profesional
               </span>
 
@@ -165,7 +165,7 @@ export function Contact() {
                     href={profileData.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13131A] border border-white/8 hover:border-white/20 text-xs font-mono text-white/80 hover:text-white transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#13131A] border border-slate-200 dark:border-white/8 hover:border-slate-300 dark:hover:border-white/20 text-xs font-mono text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-all shadow-xs"
                   >
                     <GithubIcon className="w-4 h-4" />
                     <span>GitHub</span>
@@ -177,15 +177,15 @@ export function Contact() {
                     href={profileData.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13131A] border border-white/8 hover:border-white/20 text-xs font-mono text-white/80 hover:text-white transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#13131A] border border-slate-200 dark:border-white/8 hover:border-slate-300 dark:hover:border-white/20 text-xs font-mono text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white transition-all shadow-xs"
                   >
                     <LinkedinIcon className="w-4 h-4" />
                     <span>LinkedIn</span>
                   </a>
                 )}
 
-                <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13131A] border border-white/8 text-xs font-mono text-white/50">
-                  <MapPin className="w-4 h-4 text-blue-400" />
+                <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#13131A] border border-slate-200 dark:border-white/8 text-xs font-mono text-slate-600 dark:text-white/50 shadow-xs">
+                  <MapPin className="w-4 h-4 text-blue-500" />
                   <span>
                     {profileData.location.city}, {profileData.location.country}
                   </span>
@@ -196,14 +196,14 @@ export function Contact() {
 
           {/* Right Column: Direct Message Form */}
           <div className="lg:col-span-6">
-            <div className="p-8 sm:p-10 rounded-2xl bg-[#121217] border border-white/8 shadow-2xl space-y-6">
-              <div className="flex items-center justify-between pb-2 border-b border-white/6">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/40">
-                  <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
+            <div className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-[#121217] border border-slate-200 dark:border-white/8 shadow-xl dark:shadow-2xl space-y-6 transition-colors">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-white/6 transition-colors">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-white/40">
+                  <MessageSquare className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                   <span>Enviar Consulta Directa</span>
                 </div>
-                <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>Envíos habilitados</span>
                 </span>
               </div>
@@ -211,33 +211,33 @@ export function Contact() {
               {/* SUCCESS STATE CARD */}
               {status === "success" ? (
                 <div className="py-8 space-y-6 text-center animate-in fade-in zoom-in-95 duration-300">
-                  <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/10">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-500 shadow-xl shadow-emerald-500/10">
                     <MailCheck className="w-8 h-8" />
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-white tracking-tight">
+                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                       ¡Mensaje enviado con éxito!
                     </h3>
-                    <p className="text-sm text-white/70 max-w-md mx-auto leading-relaxed">
+                    <p className="text-sm text-slate-600 dark:text-white/70 max-w-md mx-auto leading-relaxed">
                       Tu consulta ha llegado a mi correo personal (
-                      <span className="text-blue-400 font-mono text-xs">
+                      <span className="text-blue-600 dark:text-blue-400 font-mono text-xs">
                         {profileData.contact.email}
                       </span>
                       ) y hemos enviado una confirmación con copia a tu correo.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#0E0E14] border border-white/6 text-left max-w-md mx-auto font-mono text-xs space-y-1.5">
-                    <div className="text-white/40">Remitente: <span className="text-white">{formData.name}</span></div>
-                    <div className="text-white/40">Asunto: <span className="text-white">{formData.subject || "Nuevo Proyecto"}</span></div>
-                    <div className="text-white/40">Destino: <span className="text-emerald-400">{profileData.contact.email}</span></div>
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0E0E14] border border-slate-200 dark:border-white/6 text-left max-w-md mx-auto font-mono text-xs space-y-1.5">
+                    <div className="text-slate-500 dark:text-white/40">Remitente: <span className="text-slate-900 dark:text-white">{formData.name}</span></div>
+                    <div className="text-slate-500 dark:text-white/40">Asunto: <span className="text-slate-900 dark:text-white">{formData.subject || "Nuevo Proyecto"}</span></div>
+                    <div className="text-slate-500 dark:text-white/40">Destino: <span className="text-emerald-600 dark:text-emerald-400">{profileData.contact.email}</span></div>
                   </div>
 
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-mono text-white transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-800 dark:text-white transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Enviar otro mensaje</span>
@@ -265,7 +265,7 @@ export function Contact() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="name"
-                        className="text-xs font-mono text-white/60 block"
+                        className="text-xs font-mono text-slate-700 dark:text-white/60 block"
                       >
                         Tu Nombre *
                       </label>
@@ -279,14 +279,14 @@ export function Contact() {
                           setFormData({ ...formData, name: e.target.value })
                         }
                         placeholder="Ej. Camila Silva"
-                        className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
+                        className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-[#0C0C10] border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label
                         htmlFor="email"
-                        className="text-xs font-mono text-white/60 block"
+                        className="text-xs font-mono text-slate-700 dark:text-white/60 block"
                       >
                         Tu Correo *
                       </label>
@@ -300,7 +300,7 @@ export function Contact() {
                           setFormData({ ...formData, email: e.target.value })
                         }
                         placeholder="nombre@empresa.com"
-                        className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
+                        className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-[#0C0C10] border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
                       />
                     </div>
                   </div>
@@ -308,7 +308,7 @@ export function Contact() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="subject"
-                      className="text-xs font-mono text-white/60 block"
+                      className="text-xs font-mono text-slate-700 dark:text-white/60 block"
                     >
                       Asunto o Tipo de Proyecto *
                     </label>
@@ -322,14 +322,14 @@ export function Contact() {
                         setFormData({ ...formData, subject: e.target.value })
                       }
                       placeholder="Ej. Rediseño corporativo / Plataforma Next.js"
-                      className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-[#0C0C10] border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="message"
-                      className="text-xs font-mono text-white/60 block"
+                      className="text-xs font-mono text-slate-700 dark:text-white/60 block"
                     >
                       Mensaje o Requerimientos *
                     </label>
@@ -343,17 +343,17 @@ export function Contact() {
                         setFormData({ ...formData, message: e.target.value })
                       }
                       placeholder="Cuéntame sobre los objetivos, alcance y plazos de tu proyecto..."
-                      className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-none disabled:opacity-50"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-[#0C0C10] border border-slate-200 dark:border-white/10 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-none disabled:opacity-50"
                     />
                   </div>
 
                   {/* ERROR ALERT */}
                   {status === "error" && (
-                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-2.5 text-xs text-red-300">
-                      <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-2.5 text-xs text-red-600 dark:text-red-300">
+                      <AlertCircle className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
                       <div className="space-y-1">
                         <p>{statusMessage}</p>
-                        <p className="text-[11px] text-red-400/80">
+                        <p className="text-[11px] text-red-500/80">
                           También puedes escribir directamente a{" "}
                           <a
                             href={`mailto:${profileData.contact.email}`}
@@ -385,7 +385,7 @@ export function Contact() {
                     )}
                   </button>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-white/40 pt-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-white/40 pt-1">
                     <span>Respuesta en &lt;24 horas hábiles</span>
                     <span className="truncate">Llega a: {profileData.contact.email}</span>
                   </div>
