@@ -24,8 +24,7 @@ export const profileData: ProfileData = {
   },
   experienceYears: 10,
   contact: {
-    // Reemplaza con tus datos reales de contacto
-    email: "matiaspaillalef@gmail.com",
+    email: "m.paillalef.c@gmail.com",
     github: "https://github.com/matiaspaillalef",
     linkedin: "https://linkedin.com/in/matiaspaillalef",
   },

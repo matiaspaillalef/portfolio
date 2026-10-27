@@ -8,9 +8,15 @@ import {
   MessageSquare,
   Sparkles,
   MapPin,
+  Loader2,
+  AlertCircle,
+  MailCheck,
+  RefreshCw,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { profileData } from "@/data/profile";
+
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -19,8 +25,10 @@ export function Contact() {
     email: "",
     subject: "",
     message: "",
+    honeypot: "", // Campo trampa anti-spam
   });
-  const [status, setStatus] = useState<"idle" | "ready">("idle");
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [statusMessage, setStatusMessage] = useState<string>("");
 
   const copyEmailToClipboard = () => {
     navigator.clipboard.writeText(profileData.contact.email);
@@ -28,20 +36,61 @@ export function Contact() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Prepara enlace mailto seguro y estructurado
-    const mailtoUrl = `mailto:${profileData.contact.email}?subject=${encodeURIComponent(
-      `[Contacto Web] ${formData.subject || "Nuevo Proyecto"}`
-    )}&body=${encodeURIComponent(
-      `Nombre: ${formData.name}\nEmail: ${formData.email}\n\nMensaje:\n${formData.message}`
-    )}`;
-    window.location.href = mailtoUrl;
-    setStatus("ready");
+    setStatus("submitting");
+    setStatusMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Ocurrió un problema al enviar tu mensaje."
+        );
+      }
+
+      setStatus("success");
+      setStatusMessage(
+        data.message ||
+          "Tu mensaje ha sido enviado correctamente y te hemos enviado una confirmación a tu correo."
+      );
+    } catch (err: unknown) {
+      setStatus("error");
+      setStatusMessage(
+        err instanceof Error
+          ? err.message
+          : "No pudimos enviar tu mensaje. Puedes escribir directamente a " +
+              profileData.contact.email
+      );
+    }
+  };
+
+  const resetForm = () => {
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+      honeypot: "",
+    });
+    setStatus("idle");
+    setStatusMessage("");
   };
 
   return (
-    <section id="contacto" className="py-24 sm:py-36 relative border-t border-white/6 overflow-hidden">
+    <section
+      id="contacto"
+      className="py-24 sm:py-36 relative border-t border-white/6 overflow-hidden"
+    >
       {/* Background ambient lighting */}
       <div
         className="ambient-glow bg-blue-600/10 w-[600px] h-[600px] bottom-0 right-0"
@@ -64,14 +113,15 @@ export function Contact() {
               </h2>
 
               <p className="text-base sm:text-lg text-white/60 leading-relaxed text-balance">
-                Disponible para proyectos seleccionados, consultoría técnica frontend, arquitecturas Headless y plataformas a medida.
+                Disponible para proyectos seleccionados, consultoría técnica frontend,
+                arquitecturas Headless y plataformas web a medida.
               </p>
             </div>
 
             {/* Email Contact Card with Copy button */}
             <div className="p-6 rounded-2xl bg-[#14141C] border border-white/8 space-y-4">
               <span className="text-xs font-mono uppercase tracking-wider text-white/40 block">
-                Correo Electrónico Directo
+                Correo Electrónico Personal Directo
               </span>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -147,112 +197,200 @@ export function Contact() {
           {/* Right Column: Direct Message Form */}
           <div className="lg:col-span-6">
             <div className="p-8 sm:p-10 rounded-2xl bg-[#121217] border border-white/8 shadow-2xl space-y-6">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/40 pb-2 border-b border-white/6">
-                <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
-                <span>Enviar Consulta Directa</span>
+              <div className="flex items-center justify-between pb-2 border-b border-white/6">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/40">
+                  <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Enviar Consulta Directa</span>
+                </div>
+                <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>Envíos habilitados</span>
+                </span>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* SUCCESS STATE CARD */}
+              {status === "success" ? (
+                <div className="py-8 space-y-6 text-center animate-in fade-in zoom-in-95 duration-300">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/10">
+                    <MailCheck className="w-8 h-8" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-bold text-white tracking-tight">
+                      ¡Mensaje enviado con éxito!
+                    </h3>
+                    <p className="text-sm text-white/70 max-w-md mx-auto leading-relaxed">
+                      Tu consulta ha llegado a mi correo personal (
+                      <span className="text-blue-400 font-mono text-xs">
+                        {profileData.contact.email}
+                      </span>
+                      ) y hemos enviado una confirmación con copia a tu correo.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-[#0E0E14] border border-white/6 text-left max-w-md mx-auto font-mono text-xs space-y-1.5">
+                    <div className="text-white/40">Remitente: <span className="text-white">{formData.name}</span></div>
+                    <div className="text-white/40">Asunto: <span className="text-white">{formData.subject || "Nuevo Proyecto"}</span></div>
+                    <div className="text-white/40">Destino: <span className="text-emerald-400">{profileData.contact.email}</span></div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-mono text-white transition-colors"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Enviar otro mensaje</span>
+                  </button>
+                </div>
+              ) : (
+                /* FORM */
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot anti-spam oculto */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="hp_field">No llenar este campo:</label>
+                    <input
+                      id="hp_field"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.honeypot}
+                      onChange={(e) =>
+                        setFormData({ ...formData, honeypot: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="name"
+                        className="text-xs font-mono text-white/60 block"
+                      >
+                        Tu Nombre *
+                      </label>
+                      <input
+                        id="name"
+                        type="text"
+                        required
+                        disabled={status === "submitting"}
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        placeholder="Ej. Camila Silva"
+                        className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="email"
+                        className="text-xs font-mono text-white/60 block"
+                      >
+                        Tu Correo *
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        required
+                        disabled={status === "submitting"}
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        placeholder="nombre@empresa.com"
+                        className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
+                      />
+                    </div>
+                  </div>
+
                   <div className="space-y-1.5">
                     <label
-                      htmlFor="name"
+                      htmlFor="subject"
                       className="text-xs font-mono text-white/60 block"
                     >
-                      Tu Nombre
+                      Asunto o Tipo de Proyecto *
                     </label>
                     <input
-                      id="name"
+                      id="subject"
                       type="text"
                       required
-                      value={formData.name}
+                      disabled={status === "submitting"}
+                      value={formData.subject}
                       onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
+                        setFormData({ ...formData, subject: e.target.value })
                       }
-                      placeholder="Ej. Camila Silva"
-                      className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                      placeholder="Ej. Rediseño corporativo / Plataforma Next.js"
+                      className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
-                      htmlFor="email"
+                      htmlFor="message"
                       className="text-xs font-mono text-white/60 block"
                     >
-                      Tu Correo
+                      Mensaje o Requerimientos *
                     </label>
-                    <input
-                      id="email"
-                      type="email"
+                    <textarea
+                      id="message"
+                      rows={4}
                       required
-                      value={formData.email}
+                      disabled={status === "submitting"}
+                      value={formData.message}
                       onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
+                        setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="nombre@empresa.com"
-                      className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                      placeholder="Cuéntame sobre los objetivos, alcance y plazos de tu proyecto..."
+                      className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-none disabled:opacity-50"
                     />
                   </div>
-                </div>
 
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="subject"
-                    className="text-xs font-mono text-white/60 block"
+                  {/* ERROR ALERT */}
+                  {status === "error" && (
+                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-2.5 text-xs text-red-300">
+                      <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                      <div className="space-y-1">
+                        <p>{statusMessage}</p>
+                        <p className="text-[11px] text-red-400/80">
+                          También puedes escribir directamente a{" "}
+                          <a
+                            href={`mailto:${profileData.contact.email}`}
+                            className="underline font-mono"
+                          >
+                            {profileData.contact.email}
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* SUBMIT BUTTON */}
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 disabled:cursor-not-allowed text-white font-medium text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 shadow-lg shadow-blue-600/20"
                   >
-                    Asunto o Tipo de Proyecto
-                  </label>
-                  <input
-                    id="subject"
-                    type="text"
-                    required
-                    value={formData.subject}
-                    onChange={(e) =>
-                      setFormData({ ...formData, subject: e.target.value })
-                    }
-                    placeholder="Ej. Rediseño corporativo / Plataforma Next.js"
-                    className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-                  />
-                </div>
+                    {status === "submitting" ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Enviando mensaje a {profileData.contact.email}...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Enviar Mensaje</span>
+                        <Send className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
 
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="message"
-                    className="text-xs font-mono text-white/60 block"
-                  >
-                    Mensaje o Breve Descripción
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={4}
-                    required
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    placeholder="Cuéntame sobre los objetivos, alcance y plazos de tu proyecto..."
-                    className="w-full px-4 py-3 rounded-lg bg-[#0C0C10] border border-white/10 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-                >
-                  <span>Enviar Mensaje</span>
-                  <Send className="w-4 h-4" />
-                </button>
-
-                {status === "ready" && (
-                  <p className="text-xs font-mono text-emerald-400 text-center py-1">
-                    ✓ Preparando mensaje en tu cliente de correo predeterminado...
-                  </p>
-                )}
-
-                <p className="text-[11px] font-mono text-white/40 text-center pt-1">
-                  Respuesta habitual en menos de 24 horas hábiles.
-                </p>
-              </form>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-white/40 pt-1">
+                    <span>Respuesta en &lt;24 horas hábiles</span>
+                    <span className="truncate">Llega a: {profileData.contact.email}</span>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         </div>
