@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <radialGradient id="grad-agrisoft" cx="80%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#262630" />
+      <stop offset="100%" stop-color="#121217" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#0D0D11"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#grad-agrisoft)"/>
+
+  <!-- Border Frame -->
+  <rect x="1.5" y="1.5" width="1197" height="797" rx="12" stroke="#252530" stroke-width="1"/>
+
+  <!-- Top Mockup Bar -->
+  <rect x="2" y="2" width="1196" height="44" rx="10" fill="#13131A" />
+  <circle cx="28" cy="24" r="5" fill="#EF4444" fill-opacity="0.7"/>
+  <circle cx="44" cy="24" r="5" fill="#F59E0B" fill-opacity="0.7"/>
+  <circle cx="60" cy="24" r="5" fill="#10B981" fill-opacity="0.7"/>
+  
+  <rect x="90" y="14" width="320" height="20" rx="6" fill="#1C1C24" stroke="#2B2B36" stroke-width="0.7"/>
+  <text x="105" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#71717A">matiaspaillalef.dev / agrisoft</text>
+
+  <!-- Center Content Editorial -->
+  <g transform="translate(600, 400)">
+    <!-- Category & Client Tag -->
+    <text x="0" y="-55" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#10B981">AGRISOFT</text>
+    
+    <!-- Title -->
+    <text x="0" y="5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">Agrisoft</text>
+    
+    <!-- Tech stack -->
+    <text x="0" y="45" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#A1A1AA">Next.js • MySQL • AWS RDS • QR Codes</text>
+
+    <!-- Replacement badge indicator -->
+    <rect x="-160" y="80" width="320" height="28" rx="14" fill="#181822" stroke="#2E2E3E" stroke-width="1"/>
+    <circle cx="-140" cy="94" r="4" fill="#10B981"/>
+    <text x="-125" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#71717A">Espacio para captura: public/projects/...jpg</text>
+  </g>
+
+  <!-- Bottom Accent Line -->
+  <line x1="40" y1="780" x2="1160" y2="780" stroke="#22222D" stroke-width="1"/>
+  <text x="40" y="770" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#52525B">CASO DE ESTUDIO • MATÍAS PAILLALEF</text>
+  <text x="1160" y="770" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#52525B">DESKTOP PREVIEW</text>
+</svg>

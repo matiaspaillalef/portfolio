@@ -1,0 +1,136 @@
+import React from "react";
+import Link from "next/link";
+import { Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTop";
+import { profileData } from "@/data/profile";
+
+export function Footer() {
+  const currentYear = 2026;
+
+  return (
+    <footer className="border-t border-white/[0.08] bg-[#0A0A0C] text-white/60 text-xs">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-14 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 mb-16">
+          {/* Column 1: Identity */}
+          <div className="md:col-span-5 space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded bg-[#16161F] border border-white/10 flex items-center justify-center font-mono text-xs font-bold text-white">
+                MP
+              </span>
+              <span className="text-white font-semibold tracking-tight text-sm">
+                {profileData.name}
+              </span>
+            </div>
+            <p className="text-sm text-white/50 max-w-sm leading-relaxed">
+              {profileData.role}. Enfoque multidisciplinario entre diseño visual,
+              arquitectura frontend y soluciones full stack escalables.
+            </p>
+            <div className="pt-2 flex items-center gap-2 font-mono text-xs text-white/40">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              <span>
+                {profileData.location.city}, {profileData.location.country} • CLT (UTC-3)
+              </span>
+            </div>
+          </div>
+
+          {/* Column 2: Navigation Links */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-xs font-mono uppercase tracking-widest text-white/30">
+              Navegación
+            </h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/#proyectos"
+                  className="hover:text-white transition-colors"
+                >
+                  Proyectos Seleccionados
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#sobre-mi"
+                  className="hover:text-white transition-colors"
+                >
+                  Trayectoria & Sobre Mí
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#tecnologias"
+                  className="hover:text-white transition-colors"
+                >
+                  Stack Tecnológico
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#contacto"
+                  className="hover:text-white transition-colors"
+                >
+                  Canales de Contacto
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Direct Connect */}
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="text-xs font-mono uppercase tracking-widest text-white/30">
+              Conexión
+            </h4>
+            <div className="space-y-2">
+              <a
+                href={`mailto:${profileData.contact.email}`}
+                className="flex items-center gap-2 text-sm text-white hover:text-blue-400 transition-colors group"
+              >
+                <Mail className="w-4 h-4 text-white/40 group-hover:text-blue-400 transition-colors" />
+                <span className="font-mono text-xs truncate">
+                  {profileData.contact.email}
+                </span>
+              </a>
+
+              <div className="flex items-center gap-3 pt-3">
+                {profileData.contact.github && (
+                  <a
+                    href={profileData.contact.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-lg bg-[#14141B] border border-white/8 hover:border-white/20 text-white/70 hover:text-white transition-all"
+                    aria-label="Perfil de GitHub"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                  </a>
+                )}
+                {profileData.contact.linkedin && (
+                  <a
+                    href={profileData.contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-lg bg-[#14141B] border border-white/8 hover:border-white/20 text-white/70 hover:text-white transition-all"
+                    aria-label="Perfil de LinkedIn"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/40">
+          <div>
+            © {currentYear} {profileData.name}. Todos los derechos reservados.
+          </div>
+
+          <div className="flex items-center gap-6">
+            <span>Next.js 16 • Tailwind CSS 4 • Motion</span>
+            <ScrollToTopButton />
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
