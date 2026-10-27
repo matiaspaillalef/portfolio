@@ -2,8 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Copy,
-  Check,
   Send,
   MessageSquare,
   Sparkles,
@@ -19,7 +17,6 @@ import { profileData } from "@/data/profile";
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 export function Contact() {
-  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -29,12 +26,6 @@ export function Contact() {
   });
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [statusMessage, setStatusMessage] = useState<string>("");
-
-  const copyEmailToClipboard = () => {
-    navigator.clipboard.writeText(profileData.contact.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,8 +59,7 @@ export function Contact() {
       setStatusMessage(
         err instanceof Error
           ? err.message
-          : "No pudimos enviar tu mensaje. Puedes escribir directamente a " +
-              profileData.contact.email
+          : "No pudimos enviar tu mensaje. Por favor intenta de nuevo en unos momentos."
       );
     }
   };
@@ -118,38 +108,31 @@ export function Contact() {
               </p>
             </div>
 
-            {/* Email Contact Card with Copy button */}
+            {/* Communication Guidelines Card */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#14141C] border border-slate-200 dark:border-white/8 space-y-4 shadow-sm dark:shadow-none transition-colors">
-              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-white/40 block">
-                Correo Electrónico Personal Directo
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-white/40 block">
+                  Canal de Comunicación Oficial
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Bandeja Activa
+                </span>
+              </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <a
-                  href={`mailto:${profileData.contact.email}`}
-                  className="text-base sm:text-lg font-mono font-medium text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate"
-                >
-                  {profileData.contact.email}
-                </a>
+              <p className="text-sm text-slate-700 dark:text-white/80 leading-relaxed">
+                Para coordinar proyectos, consultorías o nuevas propuestas, por favor utiliza exclusivamente el formulario contiguo. Cada solicitud llega directamente a mi bandeja de entrada prioritaria.
+              </p>
 
-                <button
-                  type="button"
-                  onClick={copyEmailToClipboard}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shrink-0"
-                  aria-label="Copiar correo al portapapeles"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-500 font-medium">¡Copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-slate-500 dark:text-white/60" />
-                      <span>Copiar correo</span>
-                    </>
-                  )}
-                </button>
+              <div className="pt-2 grid grid-cols-2 gap-3 text-xs font-mono border-t border-slate-100 dark:border-white/6 text-slate-500 dark:text-white/50">
+                <div>
+                  <span className="text-[10px] text-slate-400 dark:text-white/30 block uppercase">Tiempo de respuesta</span>
+                  <span className="text-slate-800 dark:text-white/90 font-medium">&lt; 24 hrs hábiles</span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-slate-400 dark:text-white/30 block uppercase">Modalidad</span>
+                  <span className="text-slate-800 dark:text-white/90 font-medium">Remoto • Global</span>
+                </div>
               </div>
             </div>
 
@@ -220,18 +203,14 @@ export function Contact() {
                       ¡Mensaje enviado con éxito!
                     </h3>
                     <p className="text-sm text-slate-600 dark:text-white/70 max-w-md mx-auto leading-relaxed">
-                      Tu consulta ha llegado a mi correo personal (
-                      <span className="text-blue-600 dark:text-blue-400 font-mono text-xs">
-                        {profileData.contact.email}
-                      </span>
-                      ) y hemos enviado una confirmación con copia a tu correo.
+                      Tu consulta ha llegado a mi bandeja de entrada y te hemos enviado una confirmación con copia a tu correo ({formData.email}).
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0E0E14] border border-slate-200 dark:border-white/6 text-left max-w-md mx-auto font-mono text-xs space-y-1.5">
                     <div className="text-slate-500 dark:text-white/40">Remitente: <span className="text-slate-900 dark:text-white">{formData.name}</span></div>
                     <div className="text-slate-500 dark:text-white/40">Asunto: <span className="text-slate-900 dark:text-white">{formData.subject || "Nuevo Proyecto"}</span></div>
-                    <div className="text-slate-500 dark:text-white/40">Destino: <span className="text-emerald-600 dark:text-emerald-400">{profileData.contact.email}</span></div>
+                    <div className="text-slate-500 dark:text-white/40">Estado: <span className="text-emerald-600 dark:text-emerald-400 font-semibold">✓ Recibido correctamente</span></div>
                   </div>
 
                   <button
@@ -354,13 +333,7 @@ export function Contact() {
                       <div className="space-y-1">
                         <p>{statusMessage}</p>
                         <p className="text-[11px] text-red-500/80">
-                          También puedes escribir directamente a{" "}
-                          <a
-                            href={`mailto:${profileData.contact.email}`}
-                            className="underline font-mono"
-                          >
-                            {profileData.contact.email}
-                          </a>
+                          Si el problema persiste, intenta nuevamente en unos minutos.
                         </p>
                       </div>
                     </div>
@@ -375,7 +348,7 @@ export function Contact() {
                     {status === "submitting" ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Enviando mensaje a {profileData.contact.email}...</span>
+                        <span>Enviando mensaje...</span>
                       </>
                     ) : (
                       <>
@@ -387,7 +360,7 @@ export function Contact() {
 
                   <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-white/40 pt-1">
                     <span>Respuesta en &lt;24 horas hábiles</span>
-                    <span className="truncate">Llega a: {profileData.contact.email}</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-medium">Canal oficial activo</span>
                   </div>
                 </form>
               )}

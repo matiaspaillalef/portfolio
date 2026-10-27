@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Ocurrió un error al procesar tu mensaje. Por favor intenta de nuevo o escribe directamente a m.paillalef.c@gmail.com",
+          "Ocurrió un error al procesar tu mensaje. Por favor intenta de nuevo en unos momentos.",
       },
       { status: 500 }
     );

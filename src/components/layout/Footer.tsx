@@ -90,16 +90,18 @@ export function Footer() {
             <h4 className="text-xs font-mono uppercase tracking-widest text-slate-400 dark:text-white/30">
               Conexión
             </h4>
-            <div className="space-y-2">
-              <a
-                href={`mailto:${profileData.contact.email}`}
-                className="flex items-center gap-2 text-sm text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors group"
+            <div className="space-y-3">
+              <Link
+                href="/#contacto"
+                className="inline-flex items-center gap-2 text-xs font-mono text-blue-600 dark:text-blue-400 hover:underline"
               >
-                <Mail className="w-4 h-4 text-slate-400 dark:text-white/40 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
-                <span className="font-mono text-xs truncate">
-                  {profileData.contact.email}
-                </span>
-              </a>
+                <Mail className="w-3.5 h-3.5" />
+                <span>Formulario de Contacto Directo →</span>
+              </Link>
+              <p className="text-xs text-slate-500 dark:text-white/40">
+                Respuesta en menos de 24 horas hábiles.
+              </p>
+            </div>
 
               <div className="flex items-center gap-3 pt-3">
                 {profileData.contact.github && (
@@ -127,7 +129,6 @@ export function Footer() {
               </div>
             </div>
           </div>
-        </div>
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-slate-200 dark:border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500 dark:text-white/40">
