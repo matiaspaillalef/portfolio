@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { Cpu, Wrench } from "lucide-react";
 import { skillGroups } from "@/data/skills";
+import { TechMarquee } from "@/components/sections/TechMarquee";
 
 export function TechStack() {
   const tools = [
@@ -23,7 +24,7 @@ export function TechStack() {
     <section id="tecnologias" className="py-24 sm:py-32 relative border-t border-slate-200 dark:border-white/6 transition-colors">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Section Header */}
-        <div className="space-y-3 mb-16 pb-8 border-b border-slate-200 dark:border-white/8 max-w-3xl transition-colors">
+        <div className="space-y-3 mb-12 pb-8 border-b border-slate-200 dark:border-white/8 max-w-3xl transition-colors">
           <div className="flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-blue-600 dark:text-blue-400">
             <Cpu className="w-3.5 h-3.5" />
             <span>Capacidades Técnicas</span>
@@ -34,6 +35,20 @@ export function TechStack() {
           <p className="text-sm sm:text-base text-slate-600 dark:text-white/60 transition-colors">
             Ecosistema de tecnologías aplicadas en entornos de producción. Sin métricas arbitrarias de porcentaje: foco en arquitectura, mantenibilidad y criterio de selección por caso de uso.
           </p>
+        </div>
+
+        {/* Visual Technology Logos Slider */}
+        <div className="mb-20 space-y-4">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-white/40 px-1">
+            <span className="uppercase tracking-widest text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+              Ecosistema Visual de Tecnologías
+            </span>
+            <span className="hidden sm:inline-block text-[11px] text-slate-400 dark:text-white/30">
+              Desplazamiento continuo • Pausa al posicionar cursor
+            </span>
+          </div>
+
+          <TechMarquee />
         </div>
 
         {/* Skill Groups Grid */}

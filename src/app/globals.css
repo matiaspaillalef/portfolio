@@ -196,3 +196,70 @@ html.dark body {
 .dark .text-gradient {
   background-image: linear-gradient(135deg, #60a5fa 0%, #a5b4fc 50%, #c084fc 100%);
 }
+
+/* Infinite Marquee Slider Animations */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Theme adaptive tech logo styles */
+.nextjs-circle-badge {
+  fill: #09090b;
+}
+.nextjs-n-badge {
+  fill: #ffffff;
+}
+.dark .nextjs-circle-badge {
+  fill: #ffffff;
+}
+.dark .nextjs-n-badge {
+  fill: #09090b;
+}
+
+.vercel-triangle {
+  fill: #09090b;
+}
+.dark .vercel-triangle {
+  fill: #ffffff;
+}
+
+.github-mark {
+  fill: #09090b;
+}
+.dark .github-mark {
+  fill: #ffffff;
+}
+

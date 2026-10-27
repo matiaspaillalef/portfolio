@@ -1,26 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 500 500">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
   <defs>
-    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3B82F6" />
-      <stop offset="100%" stop-color="#1D4ED8" />
-    </linearGradient>
-    <linearGradient id="glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.6" />
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
-    </linearGradient>
+    <style>
+      .st0 {
+        fill: #00b5f6;
+      }
+    </style>
   </defs>
-
-  <!-- Dark Monogram Container -->
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="#0E0E14" stroke="#262635" stroke-width="1.5"/>
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#glow-grad)" opacity="0.15"/>
-
-  <!-- Geometric Monogram "M" and "P" -->
-  <!-- Left stem (M) -->
-  <path d="M13 33V15L19 25L25 15V33" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  
-  <!-- Right stem & loop (P) -->
-  <path d="M29 33V15H33.5C36 15 37.5 16.5 37.5 19C37.5 21.5 36 23 33.5 23H29" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Accent Tech Dot (Electric Blue Node) -->
-  <circle cx="36" cy="31" r="2.5" fill="#3B82F6"/>
+  <path class="st0" d="M271.8,374.1h-45.2c0-.1-1.3-117.4-1.3-117.4l-59.3,57.9-32.3-31.1,57.9-61.1-117.7-1.5v-45.2s117.9-.9,117.9-.9l-58-59.1,30.8-32.6,60.8,57.8,1.4-117.8,45.2.6.9,118.2,59.4-58.4c12.3,7.6,20.6,18.2,33,30.8l-58.1,60.4,118.7,1-1,45.3-118.2,1.3,58.5,59.6-31.4,32.5-61-58.6-.9,118.3Z"/>
+  <path class="st0" d="M457.7,374.3c-49.7,65.7-125.6,101.6-204.6,102.6-81.1,1-157.8-34.1-210.7-101l32.1-33.6c42.1,56.7,106.6,88.9,174.3,89.3,68.9.4,132.7-31.9,176.2-89.2l32.7,32Z"/>
 </svg>
