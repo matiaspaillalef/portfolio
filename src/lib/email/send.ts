@@ -45,21 +45,28 @@ export async function sendContactEmails({
     message,
   });
 
-  // 1. PRIORIDAD 1: Gmail SMTP directo con Contraseña de Aplicación de Google
-  const gmailUser = process.env.GMAIL_USER || PERSONAL_EMAIL;
-  const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.GMAIL_APP_PASS;
+  let lastError: string | undefined;
 
-  if (gmailPass) {
+  // 1. PRIORIDAD 1: Gmail SMTP directo con Contraseña de Aplicación de Google
+  const gmailUser = (process.env.GMAIL_USER || PERSONAL_EMAIL).trim();
+  const rawGmailPass = process.env.GMAIL_APP_PASSWORD || process.env.GMAIL_APP_PASS;
+
+  if (rawGmailPass) {
+    const cleanPass = rawGmailPass.replace(/["'\s]/g, "");
     try {
       const transporter = nodemailer.createTransport({
         service: "gmail",
         auth: {
           user: gmailUser,
-          pass: gmailPass.replace(/\s+/g, ""), // Elimina espacios si el usuario pegó la contraseña con espacios
+          pass: cleanPass,
         },
+        // Opciones de conexión seguras y optimizadas para AWS Lambda / Amplify SSR
+        connectionTimeout: 15000,
+        greetingTimeout: 15000,
+        socketTimeout: 20000,
       });
 
-      // Enviar notificación a Matías
+      // 1. Enviar notificación a Matías (crítico)
       const notifInfo = await transporter.sendMail({
         from: `"Portafolio Matías Paillalef" <${gmailUser}>`,
         to: PERSONAL_EMAIL,
@@ -68,14 +75,18 @@ export async function sendContactEmails({
         html: notificationHtml,
       });
 
-      // Enviar confirmación al cliente
-      await transporter.sendMail({
-        from: `"Matías Paillalef" <${gmailUser}>`,
-        to: email,
-        replyTo: PERSONAL_EMAIL,
-        subject: `He recibido tu mensaje — Matías Paillalef`,
-        html: userConfirmationHtml,
-      });
+      // 2. Enviar confirmación al remitente (con manejo de error independiente para que no bloquee)
+      try {
+        await transporter.sendMail({
+          from: `"Matías Paillalef" <${gmailUser}>`,
+          to: email,
+          replyTo: PERSONAL_EMAIL,
+          subject: `He recibido tu mensaje — Matías Paillalef`,
+          html: userConfirmationHtml,
+        });
+      } catch (confirmErr: unknown) {
+        console.warn("[Email Warning - Auto-reply failed]:", confirmErr);
+      }
 
       return {
         success: true,
@@ -83,9 +94,8 @@ export async function sendContactEmails({
         provider: "gmail",
       };
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : String(err);
-      console.error("[Email Error - Gmail SMTP]:", errorMsg);
-      // Continúa evaluando otros proveedores si falló
+      lastError = err instanceof Error ? err.message : String(err);
+      console.error("[Email Error - Gmail SMTP]:", lastError);
     }
   }
 
@@ -102,8 +112,11 @@ export async function sendContactEmails({
         secure: process.env.SMTP_SECURE === "true",
         auth: {
           user: smtpUser,
-          pass: smtpPass,
+          pass: smtpPass.replace(/["'\s]/g, ""),
         },
+        connectionTimeout: 15000,
+        greetingTimeout: 15000,
+        socketTimeout: 20000,
       });
 
       const fromAddress = process.env.SMTP_FROM || `"Matías Paillalef" <${smtpUser}>`;
@@ -116,13 +129,17 @@ export async function sendContactEmails({
         html: notificationHtml,
       });
 
-      await transporter.sendMail({
-        from: fromAddress,
-        to: email,
-        replyTo: PERSONAL_EMAIL,
-        subject: `He recibido tu mensaje — Matías Paillalef`,
-        html: userConfirmationHtml,
-      });
+      try {
+        await transporter.sendMail({
+          from: fromAddress,
+          to: email,
+          replyTo: PERSONAL_EMAIL,
+          subject: `He recibido tu mensaje — Matías Paillalef`,
+          html: userConfirmationHtml,
+        });
+      } catch (confirmErr: unknown) {
+        console.warn("[Email Warning - SMTP Auto-reply failed]:", confirmErr);
+      }
 
       return {
         success: true,
@@ -130,8 +147,8 @@ export async function sendContactEmails({
         provider: "smtp",
       };
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : String(err);
-      console.error("[Email Error - Generic SMTP]:", errorMsg);
+      lastError = err instanceof Error ? err.message : String(err);
+      console.error("[Email Error - Generic SMTP]:", lastError);
     }
   }
 
@@ -139,7 +156,7 @@ export async function sendContactEmails({
   const resendApiKey = process.env.RESEND_API_KEY;
   if (resendApiKey) {
     try {
-      const resend = new Resend(resendApiKey);
+      const resend = new Resend(resendApiKey.replace(/["'\s]/g, ""));
       const from = process.env.EMAIL_FROM || "Matías Paillalef <onboarding@resend.dev>";
 
       const notifResponse = await resend.emails.send({
@@ -150,13 +167,17 @@ export async function sendContactEmails({
         html: notificationHtml,
       });
 
-      await resend.emails.send({
-        from,
-        to: [email],
-        replyTo: PERSONAL_EMAIL,
-        subject: `He recibido tu mensaje — Matías Paillalef`,
-        html: userConfirmationHtml,
-      });
+      try {
+        await resend.emails.send({
+          from,
+          to: [email],
+          replyTo: PERSONAL_EMAIL,
+          subject: `He recibido tu mensaje — Matías Paillalef`,
+          html: userConfirmationHtml,
+        });
+      } catch (confirmErr: unknown) {
+        console.warn("[Email Warning - Resend Auto-reply failed]:", confirmErr);
+      }
 
       return {
         success: true,
@@ -164,24 +185,30 @@ export async function sendContactEmails({
         provider: "resend",
       };
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : String(err);
-      console.error("[Email Error - Resend]:", errorMsg);
+      lastError = err instanceof Error ? err.message : String(err);
+      console.error("[Email Error - Resend]:", lastError);
     }
   }
 
-  // 4. MODO DESARROLLO / SIMULACIÓN (Si aún no se han configurado credenciales)
+  // Si estamos en producción y ningún proveedor envió el correo, reportamos error real
+  if (process.env.NODE_ENV === "production") {
+    return {
+      success: false,
+      provider: "dev_simulation",
+      error:
+        lastError ||
+        "No se encontraron credenciales de correo activas en el servidor de Amplify (GMAIL_USER / GMAIL_APP_PASSWORD).",
+    };
+  }
+
+  // 4. MODO DESARROLLO / SIMULACIÓN (Solo en local cuando aún no hay .env configurado)
   console.log("-------------------------------------------------------");
-  console.log("📨 [SIMULACIÓN DE ENVÍO DE EMAIL (Sin credenciales en .env)]");
+  console.log("📨 [SIMULACIÓN DE ENVÍO DE EMAIL (Modo local sin credenciales)]");
   console.log(`Destinatario (Notificación): ${PERSONAL_EMAIL}`);
   console.log(`Destinatario (Confirmación): ${email}`);
   console.log(`Remitente: ${name} (${email})`);
   console.log(`Asunto: ${subject}`);
   console.log(`Mensaje:\n${message}`);
-  console.log("-------------------------------------------------------");
-  console.log("💡 Para que los emails se envíen de verdad a tu bandeja:");
-  console.log("   Agrega en tu archivo .env.local:");
-  console.log(`   GMAIL_USER=${PERSONAL_EMAIL}`);
-  console.log("   GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx (Contraseña de aplicación de Google)");
   console.log("-------------------------------------------------------");
 
   return {

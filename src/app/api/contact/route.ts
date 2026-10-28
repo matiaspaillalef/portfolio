@@ -49,12 +49,23 @@ export async function POST(req: NextRequest) {
       message: message.trim(),
     });
 
+    if (!result.success) {
+      return NextResponse.json(
+        {
+          error:
+            result.error ||
+            "No fue posible enviar tu mensaje. Por favor verifica las credenciales o intenta de nuevo.",
+        },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json({
       success: true,
       provider: result.provider,
       message:
         result.provider === "dev_simulation"
-          ? "Mensaje registrado en modo desarrollo (revisa la consola para configurar tu contraseña de aplicación)."
+          ? "Mensaje registrado en modo desarrollo (simulación local)."
           : "¡Mensaje enviado con éxito!",
     });
   } catch (error: unknown) {
