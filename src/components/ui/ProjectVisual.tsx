@@ -28,24 +28,26 @@ export function ProjectVisual({
     imageSrc = project.gallery[1].url;
   }
 
-  // Verificamos si es un proyecto con capturas reales verificadas (ej. Delify)
+  // Verificamos si es un proyecto con captura real disponible
   const isRealCapture =
     !imageError &&
-    (imageSrc.endsWith(".jpg") || imageSrc.endsWith(".png")) &&
-    project.slug === "delify";
+    (imageSrc.endsWith(".jpg") ||
+      imageSrc.endsWith(".png") ||
+      imageSrc.endsWith(".webp"));
 
   if (isRealCapture) {
     return (
-      <div className="relative w-full h-full min-h-[280px] bg-slate-100 dark:bg-[#0A0A0E] overflow-hidden">
+      <div className="relative w-full h-full min-h-[280px] bg-slate-100 dark:bg-[#0A0A0E] overflow-hidden group/img">
         <Image
           src={imageSrc}
           alt={`Captura verificada del proyecto ${project.title}`}
           fill
           priority={priority}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
-          className={`object-cover object-top ${className}`}
+          className={`object-cover object-top transition-transform duration-700 group-hover/img:scale-105 ${className}`}
           onError={() => setImageError(true)}
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none opacity-60 group-hover/img:opacity-20 transition-opacity" />
       </div>
     );
   }
