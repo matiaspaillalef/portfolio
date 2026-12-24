@@ -93,3 +93,22 @@ export interface ExperienceItem {
   highlights: string[];
   technologies: string[];
 }
+
+export type DocumentCategory =
+  | "Currículum"
+  | "Académico"
+  | "Certificados";
+
+export type DocumentFileType = "pdf" | "png";
+
+export interface DocumentItem {
+  id: string;
+  title: string;
+  category: DocumentCategory;
+  description: string;
+  filePath: string;
+  downloadName: string;
+  fileType: DocumentFileType;
+  fileSize: string;
+  updatedAt?: string;
+}
